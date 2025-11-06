@@ -24,7 +24,8 @@ export const syncAssets = async (
     ).map((it) => (it as any).id as string);
 
     const assetIdsAlreadyInTargetEnv = await getExistingAssetIds(targetEnv, assetIds);
-    const assetIdsToTransfer = [...new Set(assetIds).difference(new Set(assetIdsAlreadyInTargetEnv))];
+
+    const assetIdsToTransfer = [...new Set(assetIds)].filter(id => !assetIdsAlreadyInTargetEnv.includes(id));
 
     if (assetIdsToTransfer.length == 0) {
         logger.info("No assets to transfer, skipping");

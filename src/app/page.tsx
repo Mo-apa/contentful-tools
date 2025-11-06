@@ -38,6 +38,10 @@ export default function Home() {
                     <OperationCard title="Promote Content" route="/promote-content" body={
                         (<>Push Content from a lower environment to a higher environment</>)
                     }/>
+
+                     <OperationCard title="Sync Content " route="/sync-content" body={
+                        (<>Copy content between  environments </>)
+                    }/>
                 </div>
             </main>
         </div>
